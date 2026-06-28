@@ -53,6 +53,8 @@ kotlin {
             implementation(libs.koin.core)
 
             api(libs.kmp.notifier)
+
+            implementation(project(path = ":navigation"))
         }
 
     }

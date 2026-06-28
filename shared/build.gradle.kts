@@ -62,7 +62,7 @@ kotlin {
 }
 
 android {
-    namespace = "org.riezki.nutrisport.shared"
+    namespace = "org.riezki.nutrisports.shared"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
