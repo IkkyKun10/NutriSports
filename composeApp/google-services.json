@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "41328819066",
+    "project_id": "nutrisport-490002",
+    "storage_bucket": "nutrisport-490002.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:41328819066:android:bd9442cbe762a8724cb4c3",
+        "android_client_info": {
+          "package_name": "org.riezki.nutrisports"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "41328819066-hv8d62vi6iece4r7hqgm0pusn72sj5i4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2YLbEKLnk9Mt_sDzysxrQ9mSSTN7Ik3Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "41328819066-hv8d62vi6iece4r7hqgm0pusn72sj5i4.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "41328819066-30k54g04mm7vbkeb8335qpb3vt68klb5.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.riezki.nutrisports.NutriSports"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

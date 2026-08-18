@@ -1,0 +1,59 @@
+package org.riezki.nutrisports.home.component
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.fastForEach
+import org.jetbrains.compose.resources.painterResource
+import org.riezki.nutrisports.home.domain.BottomBarDestination
+import org.riezki.nutrisports.shared.IconPrimary
+import org.riezki.nutrisports.shared.IconSecondary
+import org.riezki.nutrisports.shared.SurfaceLighter
+
+/**
+ * @author riezky maisyar
+ */
+
+@Composable
+fun BottomBar(
+    modifier: Modifier = Modifier,
+    selected: BottomBarDestination,
+    onSelected: (BottomBarDestination) -> Unit
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(size = 12.dp))
+            .background(SurfaceLighter)
+            .padding(
+                vertical = 24.dp,
+                horizontal = 36.dp
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        BottomBarDestination.entries.fastForEach { destination ->
+            val animatedTint by animateColorAsState(
+                targetValue = if (selected == destination) IconSecondary else IconPrimary
+            )
+            Icon(
+                modifier = Modifier.clickable { onSelected(destination) },
+                painter = painterResource(destination.icon),
+                contentDescription = "Bottom bar icon",
+                tint = animatedTint
+            )
+        }
+    }
+}

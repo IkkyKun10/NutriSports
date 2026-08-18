@@ -27,10 +27,6 @@ kotlin {
     }
 
     sourceSets {
-        androidMain.dependencies {
-            implementation(libs.androidx.activity.compose)
-            implementation(libs.ktor.android.client)
-        }
         iosMain.dependencies {
             implementation(libs.ktor.darwin.client)
         }
@@ -44,7 +40,12 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtimeCompose)
 
+            implementation(libs.kotlinx.serialization)
+            implementation(libs.compose.navigation)
+
             implementation(project(path = ":feature:auth"))
+            implementation(project(path = ":feature:home"))
+            implementation(project(path = ":shared"))
         }
     }
 }

@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    // alias(libs.plugins.google.services)
+    alias(libs.plugins.google.services)
 }
 
 kotlin {
@@ -31,7 +31,7 @@ kotlin {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.splash.screen)
-//            implementation(libs.koin.android)  // No version needed
+            implementation(libs.koin.android)  // No version needed
         }
 
         commonMain.dependencies {
@@ -46,15 +46,19 @@ kotlin {
 
 
             implementation(libs.auth.kmp)
-//            implementation(libs.firebase.app)
+            implementation(libs.firebase.app)
 
 
             implementation(project.dependencies.platform(libs.koin.bom))
             implementation(libs.koin.core)
+            implementation(libs.koin.compose)
 
             api(libs.kmp.notifier)
 
             implementation(project(path = ":navigation"))
+            implementation(project(path = ":shared"))
+            implementation(project(path = ":di"))
+            implementation(project(path = ":data"))
         }
 
     }

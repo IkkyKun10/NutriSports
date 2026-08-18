@@ -27,10 +27,6 @@ kotlin {
     }
 
     sourceSets {
-        androidMain.dependencies {
-            implementation(libs.androidx.activity.compose)
-            implementation(libs.ktor.android.client)
-        }
         iosMain.dependencies {
             implementation(libs.ktor.darwin.client)
         }
