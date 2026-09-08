@@ -9,6 +9,7 @@ import org.koin.dsl.module
 import org.riezki.nutrisports.auth.AuthViewModel
 import org.riezki.nutrisports.data.CustomerRepositoryImpl
 import org.riezki.nutrisports.data.domain.CustomerRepository
+import org.riezki.nutrisports.home.HomeGraphViewModel
 
 /**
  * @author riezky maisyar
@@ -17,6 +18,7 @@ import org.riezki.nutrisports.data.domain.CustomerRepository
 val sharedModule = module {
     singleOf(::CustomerRepositoryImpl) { bind<CustomerRepository>() }
     viewModelOf(::AuthViewModel)
+    viewModelOf(::HomeGraphViewModel)
 }
 
 fun initializeKoin(

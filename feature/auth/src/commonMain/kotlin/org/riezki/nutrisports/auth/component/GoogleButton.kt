@@ -34,7 +34,6 @@ import org.riezki.nutrisports.shared.BorderIdle
 import org.riezki.nutrisports.shared.FontSize
 import org.riezki.nutrisports.shared.IconSecondary
 import org.riezki.nutrisports.shared.Resources
-import org.riezki.nutrisports.shared.Surface
 import org.riezki.nutrisports.shared.SurfaceLighter
 import org.riezki.nutrisports.shared.TextPrimary
 

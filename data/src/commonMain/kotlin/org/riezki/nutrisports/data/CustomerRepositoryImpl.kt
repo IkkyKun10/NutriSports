@@ -6,6 +6,7 @@ import dev.gitlive.firebase.auth.auth
 import dev.gitlive.firebase.firestore.firestore
 import org.riezki.nutrisports.data.domain.CustomerRepository
 import org.riezki.nutrisports.shared.domain.Customer
+import org.riezki.nutrisports.shared.utils.RequestState
 
 /**
  * @author riezky maisyar
@@ -43,6 +44,15 @@ class CustomerRepositoryImpl : CustomerRepository {
             }
         } catch (e: Exception) {
             onError("Error while creating customer. ${e.message}")
+        }
+    }
+
+    override suspend fun signout(): RequestState<Unit> {
+        return try {
+            Firebase.auth.signOut()
+            RequestState.Success(data = Unit)
+        } catch (e: Exception) {
+            RequestState.Error("Error while signing out. ${e.message}")
         }
     }
 }
