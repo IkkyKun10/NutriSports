@@ -69,7 +69,8 @@ import rememberMessageBarState
 @Composable
 fun HomeGraphScreen(
     modifier: Modifier = Modifier,
-    navigateToAuth: () -> Unit
+    navigateToAuth: () -> Unit,
+    navigateToProfile: () -> Unit
 ) {
     val navController = rememberNavController()
 //    var selectedDestination by remember { mutableStateOf(BottomBarDestination.ProductsOverview) }
@@ -117,7 +118,7 @@ fun HomeGraphScreen(
             .systemBarsPadding()
     ) {
         CustomDrawer(
-            onProfileClick = {},
+            onProfileClick = { navigateToProfile() },
             onContactUsClick = {},
             onSignOutClick = {
                 viewModel.onSignOut(

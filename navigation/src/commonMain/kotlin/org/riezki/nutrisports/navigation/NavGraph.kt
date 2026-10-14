@@ -6,6 +6,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import org.riezki.nutrisports.auth.AuthScreen
 import org.riezki.nutrisports.home.HomeGraphScreen
+import org.riezki.nutrisports.profile.ProfileScreen
 import org.riezki.nutrisports.shared.navigation.Screen
 
 /**
@@ -37,6 +38,16 @@ fun SetupNavGraph(startDestination: Screen = Screen.Auth) {
                             inclusive = true
                         }
                     }
+                },
+                navigateToProfile = {
+                    navController.navigate(Screen.Profile)
+                }
+            )
+        }
+        composable<Screen.Profile> {
+            ProfileScreen(
+                navigateBack = {
+                    navController.navigateUp()
                 }
             )
         }

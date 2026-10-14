@@ -32,6 +32,7 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.splash.screen)
             implementation(libs.koin.android)  // No version needed
+            implementation(libs.play.services.auth)
         }
 
         commonMain.dependencies {

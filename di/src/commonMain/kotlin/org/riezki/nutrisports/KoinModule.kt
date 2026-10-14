@@ -10,6 +10,7 @@ import org.riezki.nutrisports.auth.AuthViewModel
 import org.riezki.nutrisports.data.CustomerRepositoryImpl
 import org.riezki.nutrisports.data.domain.CustomerRepository
 import org.riezki.nutrisports.home.HomeGraphViewModel
+import org.riezki.nutrisports.profile.ProfileScreenVIewModel
 
 /**
  * @author riezky maisyar
@@ -19,6 +20,7 @@ val sharedModule = module {
     singleOf(::CustomerRepositoryImpl) { bind<CustomerRepository>() }
     viewModelOf(::AuthViewModel)
     viewModelOf(::HomeGraphViewModel)
+    viewModelOf(::ProfileScreenVIewModel)
 }
 
 fun initializeKoin(
