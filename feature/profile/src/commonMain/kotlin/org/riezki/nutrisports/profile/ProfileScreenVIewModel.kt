@@ -4,13 +4,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
@@ -35,7 +31,15 @@ data class ProfileScreenState(
     val address: String? = null,
     val country: Country = Country.Serbia,
     val phoneNumber: PhoneNumber? = null,
-)
+) {
+    val isFormValid: Boolean
+        get() = firstName.length in 3..50 &&
+                lastName.length in 3..50 &&
+                (city?.length in 3..50) &&
+                (postalCode != null && postalCode.toString().length in 3..8) &&
+                (address?.length in 3..50) &&
+                (phoneNumber?.number?.length in 3..50)
+}
 
 class ProfileScreenVIewModel(
     private val customerRepository: CustomerRepository
@@ -44,16 +48,6 @@ class ProfileScreenVIewModel(
     val state = _state.asStateFlow()
 
     var screenReady: RequestState<Unit> by mutableStateOf(RequestState.Loading)
-
-    val isFormValid: Boolean
-        get() = with(state.value) {
-            firstName.length in 3..50 &&
-                    lastName.length in 3..50 &&
-                    city?.length in 3..50 &&
-                    postalCode != null || postalCode?.toString()?.length in 3..8 &&
-                    address?.length in 3..50 &&
-                    phoneNumber?.number?.length in 5..30
-        }
 
     init {
         customerRepository

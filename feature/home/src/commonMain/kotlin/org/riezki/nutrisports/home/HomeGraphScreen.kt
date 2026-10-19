@@ -70,7 +70,8 @@ import rememberMessageBarState
 fun HomeGraphScreen(
     modifier: Modifier = Modifier,
     navigateToAuth: () -> Unit,
-    navigateToProfile: () -> Unit
+    navigateToProfile: () -> Unit,
+    navigateToAdminPanel: () -> Unit
 ) {
     val navController = rememberNavController()
 //    var selectedDestination by remember { mutableStateOf(BottomBarDestination.ProductsOverview) }
@@ -128,7 +129,7 @@ fun HomeGraphScreen(
                     }
                 )
             },
-            onAdminPanelClick = {}
+            onAdminPanelClick = navigateToAdminPanel
         )
         Box(
             modifier = Modifier

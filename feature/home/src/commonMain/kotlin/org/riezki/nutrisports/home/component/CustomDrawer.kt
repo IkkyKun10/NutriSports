@@ -79,6 +79,10 @@ fun CustomDrawer(
 //                )
 //            }
 //        }
-//        Spacer(modifier = Modifier.height(24.dp))
+        DrawerItemCard(
+            drawerItem = DrawerItem.Admin,
+            onClick = onAdminPanelClick
+        )
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }

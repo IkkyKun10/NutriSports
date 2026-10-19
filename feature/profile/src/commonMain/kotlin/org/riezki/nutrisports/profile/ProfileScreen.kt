@@ -51,7 +51,7 @@ fun ProfileScreen(
     val viewModel = koinInject<ProfileScreenVIewModel>()
     val screenReady = viewModel.screenReady
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val isFormValid = viewModel.isFormValid
+    val isFormValid = state.isFormValid
     val messageBarState = rememberMessageBarState()
 
 
@@ -137,23 +137,23 @@ fun ProfileScreen(
                                 phoneNumber = state.phoneNumber?.number,
                                 onPhoneNumberChange = viewModel::updateNumberPhone
                             )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            PrimaryButton(
+                                text = "Update",
+                                icon = Resources.Icon.Checkmark,
+                                enabled = isFormValid,
+                                onClick = {
+                                    viewModel.updateCustomer(
+                                        onSuccess = {
+                                            messageBarState.addSuccess("Successfully Updated!")
+                                        },
+                                        onError = { message ->
+                                            messageBarState.addError(message)
+                                        }
+                                    )
+                                }
+                            )
                         }
-                        Spacer(modifier = Modifier.height(12.dp))
-                        PrimaryButton(
-                            text = "Update",
-                            icon = Resources.Icon.Checkmark,
-                            enabled = isFormValid,
-                            onClick = {
-                                viewModel.updateCustomer(
-                                    onSuccess = {
-                                        messageBarState.addSuccess("Successfully Updated!")
-                                    },
-                                    onError = { message ->
-                                        messageBarState.addError(message)
-                                    }
-                                )
-                            }
-                        )
                     },
                     onError = { message ->
                         InfoCard(

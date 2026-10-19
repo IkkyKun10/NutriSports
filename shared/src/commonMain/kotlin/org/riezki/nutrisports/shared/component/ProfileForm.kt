@@ -122,7 +122,7 @@ fun ProfileForm(
                 value = phoneNumber ?: "",
                 onValueChange = onPhoneNumberChange,
                 placeholder = "Phone Number",
-                error = phoneNumber.toString().length !in 3..50,
+                error = (phoneNumber ?: "").length !in 3..50,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Number
                 )
