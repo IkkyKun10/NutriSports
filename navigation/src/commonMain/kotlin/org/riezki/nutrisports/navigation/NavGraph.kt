@@ -59,6 +59,9 @@ fun SetupNavGraph(startDestination: Screen = Screen.Auth) {
             AdminPanelScreen(
                 navigateBack = {
                     navController.navigateUp()
+                },
+                navigateToManageProduct = { productId ->
+
                 }
             )
         }

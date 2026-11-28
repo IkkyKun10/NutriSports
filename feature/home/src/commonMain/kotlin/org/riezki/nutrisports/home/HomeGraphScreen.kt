@@ -208,7 +208,9 @@ fun HomeGraphScreen(
                     successContentColor = TextPrimary
                 ) {
                     Column(
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Surface),
                     ) {
                         NavHost(
                             modifier = Modifier.weight(1f),

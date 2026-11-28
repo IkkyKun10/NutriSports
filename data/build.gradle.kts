@@ -39,6 +39,8 @@ kotlin {
 
             implementation(libs.auth.firebase.kmp)
             implementation(libs.firebase.firestore)
+            implementation(libs.firebase.storage)
+
             implementation(libs.kotlinx.serialization)
 
             implementation(project(path = ":shared"))
