@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.painterResource
-import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 import org.riezki.nutrisports.shared.BebasNeueFont
 import org.riezki.nutrisports.shared.FontSize
 import org.riezki.nutrisports.shared.IconPrimary
@@ -47,8 +47,7 @@ fun ProfileScreen(
     modifier: Modifier = Modifier,
     navigateBack: () -> Unit
 ) {
-    //todo ViewModel Injection
-    val viewModel = koinInject<ProfileScreenVIewModel>()
+    val viewModel = koinViewModel<ProfileScreenVIewModel>()
     val screenReady = viewModel.screenReady
     val state by viewModel.state.collectAsStateWithLifecycle()
     val isFormValid = state.isFormValid

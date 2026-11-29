@@ -9,20 +9,15 @@
 /* Begin PBXBuildFile section */
 		975FBFAB2FFE470600111592 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 975FBFAA2FFE470600111592 /* GoogleSignIn */; };
 		975FBFAD2FFE470600111592 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 975FBFAC2FFE470600111592 /* GoogleSignInSwift */; };
-		975FBFB02FFE486800111592 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 975FBFAF2FFE486800111592 /* FirebaseAnalytics */; };
 		975FBFB22FFE486800111592 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 975FBFB12FFE486800111592 /* FirebaseAuth */; };
-		975FBFB42FFE486800111592 /* FirebaseAuthCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 975FBFB32FFE486800111592 /* FirebaseAuthCombine-Community */; };
 		975FBFB62FFE486800111592 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 975FBFB52FFE486800111592 /* FirebaseCore */; };
-		975FBFB82FFE486800111592 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 975FBFB72FFE486800111592 /* FirebaseCrashlytics */; };
 		975FBFBA2FFE486800111592 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 975FBFB92FFE486800111592 /* FirebaseFirestore */; };
-		975FBFBC2FFE486800111592 /* FirebaseFirestoreCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 975FBFBB2FFE486800111592 /* FirebaseFirestoreCombine-Community */; };
-		975FBFBE2FFE486800111592 /* FirebaseInAppMessaging-Beta in Frameworks */ = {isa = PBXBuildFile; productRef = 975FBFBD2FFE486800111592 /* FirebaseInAppMessaging-Beta */; };
 		975FBFC02FFE486800111592 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 975FBFBF2FFE486800111592 /* FirebaseMessaging */; };
 		975FBFC22FFE486800111592 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 975FBFC12FFE486800111592 /* FirebaseStorage */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		C8774F47BEDE1CDCB0CE5046 /* .app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = .app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C8774F47BEDE1CDCB0CE5046 /* NutriSports.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NutriSports.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -58,16 +53,11 @@
 			files = (
 				975FBFAB2FFE470600111592 /* GoogleSignIn in Frameworks */,
 				975FBFAD2FFE470600111592 /* GoogleSignInSwift in Frameworks */,
-				975FBFB02FFE486800111592 /* FirebaseAnalytics in Frameworks */,
-				975FBFBC2FFE486800111592 /* FirebaseFirestoreCombine-Community in Frameworks */,
-				975FBFB82FFE486800111592 /* FirebaseCrashlytics in Frameworks */,
 				975FBFC22FFE486800111592 /* FirebaseStorage in Frameworks */,
 				975FBFB22FFE486800111592 /* FirebaseAuth in Frameworks */,
 				975FBFBA2FFE486800111592 /* FirebaseFirestore in Frameworks */,
 				975FBFB62FFE486800111592 /* FirebaseCore in Frameworks */,
-				975FBFB42FFE486800111592 /* FirebaseAuthCombine-Community in Frameworks */,
 				975FBFC02FFE486800111592 /* FirebaseMessaging in Frameworks */,
-				975FBFBE2FFE486800111592 /* FirebaseInAppMessaging-Beta in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -86,7 +76,7 @@
 		B7C7B5853FDA2E6AEE5A641B /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C8774F47BEDE1CDCB0CE5046 /* .app */,
+				C8774F47BEDE1CDCB0CE5046 /* NutriSports.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -114,19 +104,14 @@
 			packageProductDependencies = (
 				975FBFAA2FFE470600111592 /* GoogleSignIn */,
 				975FBFAC2FFE470600111592 /* GoogleSignInSwift */,
-				975FBFAF2FFE486800111592 /* FirebaseAnalytics */,
 				975FBFB12FFE486800111592 /* FirebaseAuth */,
-				975FBFB32FFE486800111592 /* FirebaseAuthCombine-Community */,
 				975FBFB52FFE486800111592 /* FirebaseCore */,
-				975FBFB72FFE486800111592 /* FirebaseCrashlytics */,
 				975FBFB92FFE486800111592 /* FirebaseFirestore */,
-				975FBFBB2FFE486800111592 /* FirebaseFirestoreCombine-Community */,
-				975FBFBD2FFE486800111592 /* FirebaseInAppMessaging-Beta */,
 				975FBFBF2FFE486800111592 /* FirebaseMessaging */,
 				975FBFC12FFE486800111592 /* FirebaseStorage */,
 			);
 			productName = iosApp;
-			productReference = C8774F47BEDE1CDCB0CE5046 /* .app */;
+			productReference = C8774F47BEDE1CDCB0CE5046 /* NutriSports.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -194,7 +179,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n./gradlew :composeApp:embedAndSignAppleFrameworkForXcode\n";
+			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\nif [ -z \"$JAVA_HOME\" ] || ! \"$JAVA_HOME/bin/java\" -version 2>&1 | grep -qE '\"(17|21)\\.'; then\n  JAVA_17_21=$(/usr/libexec/java_home -v 17 2>/dev/null || /usr/libexec/java_home -v 21 2>/dev/null || true)\n  if [ -n \"$JAVA_17_21\" ]; then\n    export JAVA_HOME=\"$JAVA_17_21\"\n    export PATH=\"$JAVA_HOME/bin:$PATH\"\n  fi\nfi\ncd \"$SRCROOT/..\"\n./gradlew :composeApp:embedAndSignAppleFrameworkForXcode\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -219,11 +204,15 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
 				DEVELOPMENT_TEAM = CY2ZC4AJ25;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = iosApp/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen";
-				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = arm64;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -231,6 +220,10 @@
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = org.riezki.nutrisports.NutriSports;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -289,7 +282,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -355,7 +348,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -376,11 +369,15 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
 				DEVELOPMENT_TEAM = CY2ZC4AJ25;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = iosApp/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen";
-				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = arm64;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -388,6 +385,10 @@
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = org.riezki.nutrisports.NutriSports;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -450,45 +451,20 @@
 			package = 975FBFA92FFE470600111592 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
 			productName = GoogleSignInSwift;
 		};
-		975FBFAF2FFE486800111592 /* FirebaseAnalytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 975FBFAE2FFE486800111592 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalytics;
-		};
 		975FBFB12FFE486800111592 /* FirebaseAuth */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 975FBFAE2FFE486800111592 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseAuth;
-		};
-		975FBFB32FFE486800111592 /* FirebaseAuthCombine-Community */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 975FBFAE2FFE486800111592 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = "FirebaseAuthCombine-Community";
 		};
 		975FBFB52FFE486800111592 /* FirebaseCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 975FBFAE2FFE486800111592 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseCore;
 		};
-		975FBFB72FFE486800111592 /* FirebaseCrashlytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 975FBFAE2FFE486800111592 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseCrashlytics;
-		};
 		975FBFB92FFE486800111592 /* FirebaseFirestore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 975FBFAE2FFE486800111592 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseFirestore;
-		};
-		975FBFBB2FFE486800111592 /* FirebaseFirestoreCombine-Community */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 975FBFAE2FFE486800111592 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = "FirebaseFirestoreCombine-Community";
-		};
-		975FBFBD2FFE486800111592 /* FirebaseInAppMessaging-Beta */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 975FBFAE2FFE486800111592 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = "FirebaseInAppMessaging-Beta";
 		};
 		975FBFBF2FFE486800111592 /* FirebaseMessaging */ = {
 			isa = XCSwiftPackageProductDependency;

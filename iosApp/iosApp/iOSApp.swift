@@ -1,6 +1,6 @@
 import SwiftUI
 import GoogleSignIn
-import Firebase
+import FirebaseCore
 
 @main
 struct iOSApp: App {

@@ -2,8 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>Bundle name</key>
-	<string>$(PRODUCT_NAME)</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleURLTypes</key>
@@ -22,16 +20,12 @@
 	<string>41328819066-30k54g04mm7vbkeb8335qpb3vt68klb5.apps.googleusercontent.com</string>
 	<key>GIDServerClientID</key>
 	<string>41328819066-hv8d62vi6iece4r7hqgm0pusn72sj5i4.apps.googleusercontent.com</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>NutriSports needs access to your photo library to upload product images.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
 	</dict>
-	<key>Bundle version string (short)</key>
-	<string>1.0</string>
-	<key>Bundle version</key>
-	<string>1</string>
-	<key>UILaunchScreen</key>
-	<dict/>
 </dict>
 </plist>

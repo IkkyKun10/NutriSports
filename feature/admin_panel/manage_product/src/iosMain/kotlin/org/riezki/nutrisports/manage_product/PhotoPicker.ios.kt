@@ -16,12 +16,16 @@ import platform.UIKit.UIImagePickerControllerImageURL
 import platform.UIKit.UIImagePickerControllerSourceType
 import platform.UIKit.UINavigationController
 import platform.UIKit.UINavigationControllerDelegateProtocol
+import platform.UIKit.UISceneActivationStateForegroundActive
 import platform.UIKit.UITabBarController
 import platform.UIKit.UIViewController
+import platform.UIKit.UIWindow
+import platform.UIKit.UIWindowScene
 import platform.darwin.NSObject
 
 actual class PhotoPicker {
     private var openPhotoPicker = mutableStateOf(false)
+    private var pickerDelegate: PickerDelegate? = null
 
     actual fun open() {
         openPhotoPicker.value = true
@@ -36,19 +40,29 @@ actual class PhotoPicker {
         LaunchedEffect(openPhotoPickerState) {
             if (openPhotoPickerState) {
                 val viewController = getCurrentViewController()
+                if (viewController == null) {
+                    openPhotoPicker.value = false
+                    onImageSelect(null)
+                    return@LaunchedEffect
+                }
+
+                val strongDelegate = PickerDelegate(
+                    callback = { file ->
+                        onImageSelect(file)
+                        openPhotoPicker.value = false
+                        pickerDelegate = null
+                    }
+                )
+                pickerDelegate = strongDelegate
+
                 val picker = UIImagePickerController().apply {
                     sourceType =
                         UIImagePickerControllerSourceType.UIImagePickerControllerSourceTypePhotoLibrary
                     mediaTypes = listOf("public.image", "public.heif")
-                    delegate = PickerDelegate(
-                        callback = { file ->
-                            onImageSelect(file)
-                            openPhotoPicker.value = false
-                        }
-                    )
+                    delegate = strongDelegate
                 }
 
-                viewController?.presentViewController(
+                viewController.presentViewController(
                     picker, animated = true, completion = null
                 )
             }
@@ -56,8 +70,19 @@ actual class PhotoPicker {
     }
 
     private fun getCurrentViewController(): UIViewController? {
-        val rootViewController = UIApplication.sharedApplication.keyWindow?.rootViewController
-        return findTopViewController(rootViewController)
+        val scenes = UIApplication.sharedApplication.connectedScenes
+            .filterIsInstance<UIWindowScene>()
+        val activeScene = scenes
+            .firstOrNull { it.activationState == UISceneActivationStateForegroundActive }
+            ?: scenes.firstOrNull()
+
+        val keyWindow = activeScene?.windows
+            ?.filterIsInstance<UIWindow>()
+            ?.firstOrNull { it.isKeyWindow() }
+            ?: activeScene?.windows?.filterIsInstance<UIWindow>()?.firstOrNull()
+            ?: UIApplication.sharedApplication.keyWindow
+
+        return findTopViewController(keyWindow?.rootViewController)
     }
 
     private fun findTopViewController(viewController: UIViewController?): UIViewController? {
