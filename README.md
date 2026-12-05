@@ -13,7 +13,6 @@ Built with **Kotlin Multiplatform (KMP)**, **Compose Multiplatform**, **Firebase
 [![Platforms](https://img.shields.io/badge/Platforms-Android_%7C_iOS-brightgreen?style=for-the-badge)]()
 
 <p>
-  <a href="https://stevdza-san.com/p/ecommerce-kmp-app-firebase-masterclass"><strong>🎓 Online Course</strong></a> •
   <a href="#-app-screens--ui-showcase"><strong>📱 UI Showcase</strong></a> •
   <a href="#-architecture--modules"><strong>🏗️ Architecture</strong></a> •
   <a href="#-getting-started"><strong>🚀 Getting Started</strong></a>
