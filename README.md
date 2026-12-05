@@ -116,7 +116,124 @@ NutriSport uses a bold, high-contrast athletic visual identity defined in [`Colo
 
 ## 🏗️ Architecture & Modules
 
-The project follows a scalable **17-module** feature-based structure configured in [`settings.gradle.kts`](settings.gradle.kts) with type-safe project accessors:
+The project follows a scalable **17-module** feature-based Clean Architecture configured in [`settings.gradle.kts`](settings.gradle.kts) with type-safe project accessors:
+
+### 1. Clean Architecture & Data Flow
+
+```mermaid
+flowchart TD
+    subgraph App["App Entry Points"]
+        Android["Android App (MainActivity)"]
+        iOS["iOS App (MainViewController)"]
+    end
+
+    subgraph Orchestration["Orchestration & DI"]
+        ComposeApp[":composeApp"]
+        Nav[":navigation (Type-Safe Compose Nav)"]
+        DI[":di (Koin Modules)"]
+    end
+
+    subgraph Presentation["Presentation Layer (:feature:*)"]
+        UI["Compose Multiplatform UI + ViewModels"]
+    end
+
+    subgraph DataLayer["Data Layer (:data)"]
+        Repo["Repositories & Firebase Data Sources"]
+    end
+
+    subgraph Core["Core (:shared)"]
+        Shared["Design System, Domain Models & Utils"]
+    end
+
+    subgraph External["Backend, Cloud & Local"]
+        Firebase["Firebase (Auth, Firestore, Storage)"]
+        Functions["Firebase Cloud Functions (Node.js)"]
+        PayPal["PayPal REST API (Ktor)"]
+        Prefs["Multiplatform Settings"]
+    end
+
+    Android --> ComposeApp
+    iOS --> ComposeApp
+    ComposeApp --> Nav
+    ComposeApp --> DI
+    Nav --> UI
+    DI -.-> UI
+    DI -.-> Repo
+    UI --> Repo
+    UI --> Shared
+    Repo --> Shared
+    Repo --> Firebase
+    Repo --> PayPal
+    Repo --> Prefs
+    Firebase --> Functions
+```
+
+### 2. Module Dependency Graph
+
+```mermaid
+flowchart TD
+    composeApp[":composeApp"]
+    navigation[":navigation"]
+    di[":di"]
+    data[":data"]
+    shared[":shared"]
+
+    subgraph Features["Feature Modules (:feature:*)"]
+        auth[":feature:auth"]
+        home[":feature:home"]
+        products[":feature:home:products_overview"]
+        cart[":feature:home:cart"]
+        checkout[":feature:home:cart:checkout"]
+        categories[":feature:home:categories"]
+        catSearch[":feature:home:categories:category_search"]
+        details[":feature:details"]
+        profile[":feature:profile"]
+        payment[":feature:payment_completed"]
+        admin[":feature:admin_panel"]
+        manageProd[":feature:admin_panel:manage_product"]
+    end
+
+    composeApp --> navigation
+    composeApp --> di
+    composeApp --> data
+    composeApp --> shared
+
+    navigation --> auth
+    navigation --> home
+    navigation --> details
+    navigation --> profile
+    navigation --> admin
+    navigation --> manageProd
+    navigation --> catSearch
+    navigation --> checkout
+    navigation --> payment
+    navigation --> shared
+
+    di --> auth
+    di --> home
+    di --> products
+    di --> cart
+    di --> checkout
+    di --> catSearch
+    di --> details
+    di --> profile
+    di --> payment
+    di --> admin
+    di --> manageProd
+    di --> data
+    di --> shared
+
+    home --> products
+    home --> cart
+    home --> categories
+    home --> catSearch
+
+    Features --> data
+    Features --> shared
+    data --> shared
+```
+
+### 3. Project Folder Structure
 
 ```text
 NutriSport/
