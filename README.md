@@ -183,6 +183,6 @@ NutriSport/
 
 ---
 
-## 🙏 Acknowledgements
+## 👨‍💻 Author
 
-- Created as part of the **[E-Commerce KMP App + Firebase Masterclass](https://stevdza-san.com/p/ecommerce-kmp-app-firebase-masterclass)** by **[stevdza-san](https://github.com/stevdza-san)**.
+- Created by **[Riezki Maisyar](https://github.com/IkkyKun10)**.
